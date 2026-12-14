@@ -1,0 +1,96 @@
+id,title,company,genres,done,platform
+1,Persona 5 Scramble: The Phantom Strikers,Omega Force,Action RPG; Hack and Slash; JRPG,true,PlayStation
+2,Persona 5,Atlus,JRPG; Turn-Based RPG; Story Rich,true,PlayStation
+3,Hogwarts Legacy,Avalanche Software,Action RPG; Open World; Magic,true,PlayStation
+4,Days Gone,Bend Studio,Action-Adventure; Survival; Open World,true,PlayStation
+5,The Elder Scrolls V: Skyrim,Bethesda Game Studios,Action RPG; Open World; Fantasy,true,Steam
+6,Diablo IV,Blizzard Entertainment,Action RPG; Hack and Slash; Dark Fantasy,true,PlayStation
+7,Dragon's Dogma: Dark Arisen,Capcom,Action RPG; Open World; Fantasy,true,PlayStation
+8,Resident Evil 4 VR,Armature Studio,VR; Action-Adventure; Survival Horror,true,Meta Quest
+9,The Witcher 3: Hearts of Stone,CD Projekt Red,Action RPG; Open World; Story Rich,true,Nintendo Switch
+10,Cyberpunk 2077: Phantom Liberty,CD Projekt Red,Action RPG; Open World; Cyberpunk,true,PlayStation
+11,Cyberpunk 2077,CD Projekt Red,Action RPG; Open World; Cyberpunk,true,PlayStation
+12,The Witcher 3: Wild Hunt,CD Projekt Red,Action RPG; Open World; Fantasy,true,PlayStation
+13,Thronebreaker: The Witcher Tales,CD Projekt Red,RPG; Card Game; Deck Building,true,Nintendo Switch
+14,The Legend of Tianding,CGCG Inc.,Action; Beat 'em up; Metroidvania,true,Nintendo Switch
+15,Rise of the Tomb Raider,Crystal Dynamics,Action-Adventure; Stealth; Platformer,true,PlayStation
+16,Life is Strange: Before the Storm,Deck Nine Games,Adventure; Interactive Drama; Story Rich,true,PlayStation
+17,Battlefield 1,DICE,First-Person Shooter; Multiplayer; War,true,PlayStation
+18,Shadow of the Tomb Raider,Eidos-Montréal,Action-Adventure; Stealth; Platformer,true,PlayStation
+19,Kena: Bridge of Spirits,Ember Lab,Action-Adventure; Puzzle; Fantasy,true,PlayStation
+20,The Legend of Heroes: Trails into Reverie,Nihon Falcom,JRPG; Turn-Based RPG; Story Rich,false,Nintendo Switch
+21,The Room VR: A Dark Matter,Fireproof Games,VR; Puzzle; Mystery,true,Meta Quest
+22,Elden Ring: Shadow of the Erdtree,FromSoftware,Action RPG; Souls-like; Open World,false,PlayStation
+23,Elden Ring,FromSoftware,Action RPG; Souls-like; Open World,true,PlayStation
+24,Dark Souls III,FromSoftware,Action RPG; Souls-like; Dark Fantasy,true,PlayStation
+25,Bloodborne: The Old Hunters,FromSoftware,Action RPG; Souls-like; Survival Horror,true,PlayStation
+26,Dark Souls: Remastered,FromSoftware,Action RPG; Souls-like; Dark Fantasy,true,PlayStation
+27,Sekiro: Shadows Die Twice,FromSoftware,Action-Adventure; Souls-like; Stealth,true,PlayStation
+28,Pokémon Scarlet & Violet,Game Freak,RPG; Open World; Turn-Based,false,Nintendo Switch
+29,Pokémon Legends: Arceus,Game Freak,Action RPG; Open World; Turn-Based,false,Nintendo Switch
+30,Pokémon Sword & Shield,Game Freak,RPG; Turn-Based; Fantasy,true,Nintendo Switch
+31,"Pokémon: Let's Go, Eevee!",Game Freak,RPG; Turn-Based; Fantasy,true,Nintendo Switch
+32,Horizon Forbidden West,Guerrilla Games,Action RPG; Open World; Sci-Fi,true,PlayStation
+33,Horizon Zero Dawn,Guerrilla Games,Action RPG; Open World; Sci-Fi,true,PlayStation
+34,It Takes Two,Hazelight Studios,Co-op; Platformer; Puzzle,true,PlayStation
+35,Middle-earth: Shadow of War,Monolith Productions,Action RPG; Open World; Fantasy,true,Steam
+36,Minecraft Legends,Mojang Studios,Action-Strategy; Sandbox; Fantasy,false,PlayStation
+37,Uncharted 4: A Thief's End,Naughty Dog,Action-Adventure; Platformer; Story Rich,false,PlayStation
+38,The Last of Us Part I,Naughty Dog,Action-Adventure; Survival; Story Rich,true,PlayStation
+39,Luigi's Mansion 2 HD,Next Level Games,Action-Adventure; Puzzle; Platformer,true,Nintendo Switch
+40,Luigi's Mansion 3,Next Level Games,Action-Adventure; Puzzle; Co-op,true,Nintendo Switch
+41,Crown Trick,Next Studios,Roguelike; Turn-Based; Dungeon Crawler,false,Nintendo Switch
+42,Ys VIII: Lacrimosa of Dana,Nihon Falcom,Action RPG; JRPG; Story Rich,true,PlayStation
+43,Pikmin 4,Nintendo,Real-Time Strategy; Puzzle; Fantasy,false,Nintendo Switch
+44,The Legend of Zelda: Link's Awakening,Nintendo,Action-Adventure; Puzzle; Fantasy,true,Nintendo Switch
+45,Super Mario 3D World + Bowser's Fury,Nintendo,Platformer; Co-op; Fantasy,true,Nintendo Switch
+46,Beyond: Two Souls,Quantic Dream,Interactive Drama; Story Rich; Adventure,true,PlayStation
+47,Detroit: Become Human,Quantic Dream,Interactive Drama; Story Rich; Sci-Fi,true,PlayStation
+48,Strange Brigade,Rebellion Developments,Third-Person Shooter; Co-op; Exploration,true,Steam
+49,Red Dead Redemption 2,Rockstar Games,Action-Adventure; Open World; Western,true,PlayStation
+50,Grand Theft Auto V,Rockstar North,Action-Adventure; Open World; Crime,true,Steam
+51,Batman: Arkham Knight,Rocksteady Studios,Action-Adventure; Stealth; Superhero,true,PlayStation
+52,Like a Dragon: Ishin!,Ryu Ga Gotoku Studio,Action RPG; JRPG; Historical,false,PlayStation
+53,Like a Dragon Gaiden: The Man Who Erased His Name,Ryu Ga Gotoku Studio,Action; JRPG; Beat 'em up,true,PlayStation
+54,Yakuza: Kiwami 2,Ryu Ga Gotoku Studio,Action; JRPG; Beat 'em up,true,PlayStation
+55,Yakuza: Kiwami,Ryu Ga Gotoku Studio,Action; JRPG; Beat 'em up,true,PlayStation
+56,Yakuza: Like a Dragon,Ryu Ga Gotoku Studio,JRPG; Turn-Based RPG; Comedy,true,PlayStation
+57,Yakuza 6: The Song of Life,Ryu Ga Gotoku Studio,Action; JRPG; Beat 'em up,true,PlayStation
+58,Yakuza 0,Ryu Ga Gotoku Studio,Action; JRPG; Beat 'em up,true,PlayStation
+59,Dragon Quest XI S: Echoes of an Elusive Age,Square Enix,JRPG; Turn-Based RPG; Fantasy,true,PlayStation
+60,Dragon Quest Builders,Square Enix,RPG; Sandbox; Building,true,PlayStation
+61,Dragon Quest Builders 2,Square Enix,RPG; Sandbox; Building,true,PlayStation
+62,Final Fantasy VII Remake,Square Enix,Action RPG; JRPG; Story Rich,true,PlayStation
+63,Octopath Traveler,Square Enix,JRPG; Turn-Based RPG; Fantasy,true,Nintendo Switch
+64,Ghost of Tsushima,Sucker Punch Productions,Action-Adventure; Open World; Stealth,true,PlayStation
+65,Nioh 2,Team Ninja,Action RPG; Souls-like; Hack and Slash,true,PlayStation
+66,Nioh,Team Ninja,Action RPG; Souls-like; Historical,true,PlayStation
+67,The Walking Dead: A New Frontier,Telltale Games,Adventure; Interactive Drama; Story Rich,true,PlayStation
+68,Blasphemous,The Game Kitchen,Action-Platformer; Metroidvania; Dark Fantasy,true,PlayStation
+69,Odin Sphere Leifthrasir,Vanillaware,Action RPG; Hack and Slash; Fantasy,true,PlayStation
+70,Dragon's Crown Pro,Vanillaware,Action RPG; Beat 'em up; Fantasy,true,PlayStation
+71,Alan Wake,Remedy Entertainment,Action; Psychological Horror; Third-Person Shooter; Story Rich,true,Steam
+72,Asterigos: Curse of Stars,Acme Gamestudio,Action RPG; Souls-like; Exploration,true,Steam
+73,Batman: Arkham Origins,WB Games Montréal,Action-Adventure; Stealth; Superhero,true,Steam
+74,The Bridge Curse 2: The Extrication,SOFTSTAR ENTERTAINMENT,Horror; Psychological Horror; Adventure; Mystery,true,Steam
+75,Cry of Fear,Team Psykskallar,Survival Horror; First-Person Shooter; Psychological Horror,true,Steam
+76,Darkest Dungeon,Red Hook Studios,Roguelike; Turn-Based; RPG; Dark Fantasy,true,Steam
+77,Detention,Red Candle Games,Horror; Psychological Horror; Adventure,true,Steam
+78,Devotion,Red Candle Games,Horror; Psychological Horror; Adventure,true,Steam
+79,Gone Home,Fullbright,Walking Simulator; Adventure; Exploration,true,Steam
+80,Incantation,SOFTSTAR ENTERTAINMENT,Horror; Psychological Horror; First-Person; Adventure,true,Steam
+81,Life is Strange,DONTNOD Entertainment,Adventure; Interactive Drama; Story Rich,true,Steam
+82,Middle-earth: Shadow of Mordor,Monolith Productions,Action RPG; Open World; Fantasy,true,Steam
+83,Mika and The Witch's Mountain,Chibig,Cozy; Adventure; Exploration; Magic,true,Steam
+84,ParanormalHK,Fluorite Works,Horror; Adventure; Mystery,true,Steam
+85,Republique,Camouflaj,Adventure; Stealth; Story Rich,true,Steam
+86,Resident Evil,Capcom,Survival Horror; Action-Adventure,true,Steam
+87,This War of Mine,11 bit studios,Survival; Strategy; Stealth,true,Steam
+88,Tomb Raider,Crystal Dynamics,Action-Adventure; Platformer; Stealth,true,Steam
+89,TunTown,DOMO Studio,RPG; Adventure; Cartoon,true,Steam
+90,The Walking Dead,Telltale Games,Adventure; Interactive Drama; Story Rich,true,Steam
+91,The Walking Dead: Season Two,Telltale Games,Adventure; Interactive Drama; Story Rich,true,Steam
+92,Weird RPG,yuzhen,Action RPG; Souls-like; Action,true,Steam
+93,The Wolf Among Us,Telltale Games,Adventure; Interactive Drama; Story Rich; Fantasy,true,Steam
+94,Word Game,Team9,Puzzle; Adventure; Exploration; Strategy,true,Steam
+95,Tale of Immortal,鬼谷工作室,RPG; Open World; Sandbox; Chinese Mythology,true,Steam

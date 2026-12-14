@@ -403,6 +403,180 @@ p {
   margin: 0;
 }
 
+/* played: records.csv as a table, with filters above it */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 2ch;
+  margin: 0 0 20px;
+}
+
+.field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+}
+
+.field input,
+.field select,
+.filters .clear {
+  box-sizing: border-box;
+  height: 24px;
+  margin: 0;
+  padding: 1px 1ch;
+  border: 1px solid #555555;
+  border-radius: 0;
+  background: #000;
+  color: #FFFFFF;
+  font: inherit;
+  line-height: 20px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input {
+  width: 18ch;
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.field select {
+  max-width: 28ch;
+  padding-right: 3ch;
+  cursor: pointer;
+}
+
+.field select option {
+  background: #000;
+  color: #AAAAAA;
+}
+
+/* the select's arrow, drawn in text like the rest of the screen */
+.field.pick:after {
+  content: "▼";
+  position: absolute;
+  right: 1ch;
+  color: #AAAAAA;
+  pointer-events: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #AAAAAA;
+  outline: none;
+}
+
+.filters .clear {
+  color: #AAAAAA;
+  cursor: pointer;
+}
+
+.filters .clear[hidden] {
+  display: none;
+}
+
+.table-wrap {
+  margin: 0 0 20px;
+  overflow-x: auto;
+}
+
+.games {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.games th,
+.games td {
+  padding: 2px 1ch;
+  text-align: left;
+  vertical-align: top;
+}
+
+.games thead th {
+  padding: 0;
+  border-bottom: 1px solid #555555;
+  white-space: nowrap;
+}
+
+.games th button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 2px 1ch;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: #FFFFFF;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.games th[aria-sort] button {
+  background: #AAAAAA;
+  color: #000;
+}
+
+.games tbody tr:first-child td {
+  padding-top: 8px;
+}
+
+.games .id {
+  width: 3ch;
+  color: #555555;
+  text-align: right;
+}
+
+.games th.id button {
+  text-align: right;
+}
+
+/* game and studio links: no underline, reverse video on hover like the rest */
+.games td a {
+  text-decoration: none;
+}
+
+.games .name {
+  color: #FFFFFF;
+}
+
+.games td a:hover,
+.games td a:focus-visible {
+  color: #000;
+}
+
+.games .platform,
+.games .done {
+  white-space: nowrap;
+}
+
+.games .done {
+  color: #555555;
+}
+
+.games .done.yes {
+  color: #FFFFFF;
+}
+
+.games .empty {
+  padding: 8px 1ch 0;
+}
+
+/* read by screen readers only */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* blog: post */
 .post h1 {
   margin: 0 0 20px;
@@ -623,6 +797,11 @@ p {
 
   .work .body {
     grid-template-columns: 1fr;
+  }
+
+  /* too narrow for five columns: the table scrolls sideways instead */
+  .games {
+    min-width: 64ch;
   }
 
   .work .title {

@@ -3,9 +3,10 @@
 //   D  download the resume, then 1 for .docx or 2 for .pdf (resume only)
 //   B  list blog posts from posts/ in this repo (posts/index.json, made by the build)
 //   W  list my works (WORKS below, screenshots in images/works/)
+//   E  the games I've played, from records.csv, as a table to filter and sort
 //   R  back to the resume
 //   T  toggle 繁體中文 (default) / English  (resume only)
-// Esc steps back (post -> list -> resume, works -> resume) or cancels the D prompt;
+// Esc steps back (post -> list -> resume, works or played -> resume) or cancels the D prompt;
 // in the blog list 1-9 / arrows / Enter pick a post, in works arrows / Enter open one.
 (() => {
   'use strict';
@@ -134,13 +135,14 @@
   const resumeView = $('resume');
   const blogView = $('blog');
   const worksView = $('works');
+  const playedView = $('played');
   const command = $('command');
   const mode = $('mode');
   const msg = $('msg');
   const STRINGS = {
     'zh-TW': {
       htmlLang: 'zh-Hant-TW',
-      copy: '複製', copyLong: ' Markdown', download: '下載', blog: '文章', works: '作品', resume: '履歷', toggle: 'English',
+      copy: '複製', copyLong: ' Markdown', download: '下載', blog: '文章', works: '作品', played: '玩過', resume: '履歷', toggle: 'English',
       bar: '快速鍵',
       switched: '已切換為繁體中文',
       copied: '已將履歷複製為 Markdown',
@@ -156,10 +158,19 @@
       blogFailed: (m) => `無法讀取文章：${m}。`,
       retry: '按 B 重試。',
       worksHint: (n) => `共 ${n} 項作品。按 ↑↓ 選擇、Enter 開啟，Esc 返回履歷。`,
+      gamesReading: '讀取 C:\\RECORDS.CSV 中 ...',
+      gamesFailed: (m) => `無法讀取遊戲紀錄：${m}。`,
+      gamesRetry: '按 E 重試。',
+      search: '搜尋', platform: '平台', genre: '類型', status: '狀態', all: '全部', clear: '清除',
+      finished: '已破關', unfinished: '未破關',
+      col: { id: '#', title: '遊戲', company: '開發商', platform: '平台', done: '破關' },
+      yes: '是', no: '否',
+      noGames: '找不到符合條件的遊戲。',
+      gamesHint: (shown, total, done) => `顯示 ${shown} / ${total} 款遊戲，其中 ${done} 款已破關。點欄位標題排序，點遊戲或開發商以 Google 搜尋，Esc 返回履歷。`,
     },
     en: {
       htmlLang: 'en',
-      copy: 'Copy', copyLong: ' Markdown', download: 'Download', blog: 'Blog', works: 'Works', resume: 'Resume', toggle: '中文',
+      copy: 'Copy', copyLong: ' Markdown', download: 'Download', blog: 'Blog', works: 'Works', played: 'Played', resume: 'Resume', toggle: '中文',
       bar: 'Keyboard shortcuts',
       switched: 'Switched to English',
       copied: 'Copied resume as Markdown',
@@ -175,6 +186,15 @@
       blogFailed: (m) => `Couldn't read the blog: ${m}.`,
       retry: 'Press B to try again.',
       worksHint: (n) => `${n} works. Press ↑↓ to pick one, Enter to open it, Esc to go back.`,
+      gamesReading: 'Reading C:\\RECORDS.CSV ...',
+      gamesFailed: (m) => `Couldn't read the game records: ${m}.`,
+      gamesRetry: 'Press E to try again.',
+      search: 'Search', platform: 'Platform', genre: 'Genre', status: 'Status', all: 'All', clear: 'Clear',
+      finished: 'Finished', unfinished: 'Unfinished',
+      col: { id: '#', title: 'Game', company: 'Studio', platform: 'Platform', done: 'Done' },
+      yes: 'yes', no: 'no',
+      noGames: 'No games match.',
+      gamesHint: (shown, total, done) => `Showing ${shown} of ${total} games, ${done} finished. Click a heading to sort, a game or studio to search Google, Esc to go back.`,
     },
   };
 
@@ -860,7 +880,239 @@
     worksView.replaceChildren(tree, el('p', 'dim', t().worksHint(WORKS.length)));
   }
 
-  // ---------- routing: #blog, #blog/<slug>, #works, anything else is the resume ----------
+  // ---------- played: records.csv as a table to filter and sort ----------
+
+  // Kept across visits, so E brings back the last filters and sort.
+  const played = { q: '', platform: '', genre: '', done: '', sort: 'id', desc: false };
+  // Table columns; csv is the field's position in records.csv, shown in the SORT command.
+  const PLAYED_COLUMNS = [
+    { key: 'id', csv: 1 },
+    { key: 'title', csv: 2 },
+    { key: 'company', csv: 3 },
+    { key: 'platform', csv: 6 },
+    { key: 'done', csv: 5 },
+  ];
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+  const PLAYED_ORDER = {
+    id: (a, b) => a.id - b.id,
+    title: (a, b) => collator.compare(a.title, b.title),
+    company: (a, b) => collator.compare(a.company, b.company),
+    platform: (a, b) => collator.compare(a.platform, b.platform),
+    done: (a, b) => b.done - a.done,
+  };
+
+  let gamesPromise = null;
+  function fetchGames() {
+    if (!gamesPromise) {
+      gamesPromise = loadGames().catch((err) => {
+        gamesPromise = null;
+        throw err;
+      });
+    }
+    return gamesPromise;
+  }
+
+  // RFC 4180: quoted fields may hold commas, "" and line breaks.
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c !== '"') field += c;
+        else if (text[i + 1] === '"') field += text[++i];
+        else quoted = false;
+      } else if (c === '"') {
+        quoted = true;
+      } else if (c === ',') {
+        row.push(field);
+        field = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = '';
+      } else {
+        field += c;
+      }
+    }
+    if (field || row.length) rows.push([...row, field]);
+    return rows.filter((r) => r.some((f) => f.trim()));
+  }
+
+  async function loadGames() {
+    const res = await fetch('records.csv');
+    if (!res.ok) throw new Error(`records.csv returned ${res.status}`);
+    const [head, ...rows] = parseCsv(await res.text());
+    const col = (row, name) => (row[head.indexOf(name)] || '').trim();
+    return rows.map((row) => ({
+      id: Number(col(row, 'id')),
+      title: col(row, 'title'),
+      company: col(row, 'company'),
+      genres: col(row, 'genres').split(';').map((g) => g.trim()).filter(Boolean),
+      done: col(row, 'done').toLowerCase() === 'true',
+      platform: col(row, 'platform'),
+    }));
+  }
+
+  // Values with how many games have them, most common first.
+  function tally(values) {
+    const counts = new Map();
+    values.forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
+    return [...counts].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
+  }
+
+  // The view's command line spells out the filters and sort as a DOS pipeline.
+  function playedCommand() {
+    const finds = [played.q.trim(), played.platform, played.genre];
+    if (played.done) finds.push(`,${played.done},`);
+    let cmd = 'C:\\> TYPE RECORDS.CSV';
+    finds.filter(Boolean).forEach((f) => { cmd += ` | FIND /I "${f}"`; });
+    if (played.sort !== 'id' || played.desc) {
+      const { csv } = PLAYED_COLUMNS.find((c) => c.key === played.sort);
+      cmd += ` | SORT /+${csv}${played.desc ? ' /R' : ''}`;
+    }
+    return cmd;
+  }
+
+  function filteredGames(games) {
+    const q = played.q.trim().toLowerCase();
+    const dir = played.desc ? -1 : 1;
+    return games
+      .filter((g) => (!played.platform || g.platform === played.platform)
+        && (!played.genre || g.genres.includes(played.genre))
+        && (!played.done || String(g.done) === played.done)
+        && (!q || [g.title, g.company, ...g.genres].some((s) => s.toLowerCase().includes(q))))
+      .sort((a, b) => PLAYED_ORDER[played.sort](a, b) * dir || a.id - b.id);
+  }
+
+  function picker(label, value, options, onChange) {
+    const select = el('select');
+    select.append(new Option(t().all, ''));
+    options.forEach(([v, text]) => select.append(new Option(text, v)));
+    select.value = value;
+    select.addEventListener('change', () => onChange(select.value));
+    const field = el('label', 'field pick');
+    field.append(el('span', null, label), select);
+    return field;
+  }
+
+  function renderPlayed(games) {
+    const s = t();
+    const search = el('input');
+    search.type = 'search';
+    search.value = played.q;
+    search.autocomplete = 'off';
+    search.spellcheck = false;
+    search.addEventListener('input', () => {
+      played.q = search.value;
+      update();
+    });
+    const searchField = el('label', 'field');
+    searchField.append(el('span', null, s.search), search);
+
+    const platformPick = picker(s.platform, played.platform,
+      tally(games.map((g) => g.platform)).map(([v, n]) => [v, `${v} (${n})`]),
+      (v) => { played.platform = v; update(); });
+    const genrePick = picker(s.genre, played.genre,
+      tally(games.flatMap((g) => g.genres)).map(([v, n]) => [v, `${v} (${n})`]),
+      (v) => { played.genre = v; update(); });
+    const statusPick = picker(s.status, played.done,
+      [['true', s.finished], ['false', s.unfinished]],
+      (v) => { played.done = v; update(); });
+
+    const clear = el('button', 'clear', s.clear);
+    clear.type = 'button';
+    clear.addEventListener('click', () => {
+      Object.assign(played, { q: '', platform: '', genre: '', done: '' });
+      search.value = '';
+      [platformPick, genrePick, statusPick].forEach((f) => { f.querySelector('select').value = ''; });
+      update();
+    });
+
+    const filters = el('div', 'filters');
+    filters.setAttribute('role', 'search');
+    filters.append(searchField, platformPick, genrePick, statusPick, clear);
+
+    const headRow = el('tr');
+    const heads = PLAYED_COLUMNS.map((column) => {
+      const th = el('th', column.key);
+      th.scope = 'col';
+      const button = el('button');
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        played.desc = played.sort === column.key ? !played.desc : false;
+        played.sort = column.key;
+        update();
+      });
+      th.append(button);
+      headRow.append(th);
+      return { column, th, button };
+    });
+    const thead = el('thead');
+    thead.append(headRow);
+    const tbody = el('tbody');
+    const table = el('table', 'games');
+    table.append(thead, tbody);
+    const wrap = el('div', 'table-wrap');
+    wrap.append(table);
+    const hint = el('p', 'dim');
+
+    // Game and studio names open a Google search in a new tab.
+    function googleLink(className, text) {
+      const a = el('a', className, text);
+      a.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      return a;
+    }
+
+    function row(g) {
+      const title = el('td', 'title');
+      title.append(googleLink('name', g.title));
+      const company = el('td', 'company');
+      company.append(googleLink('studio', g.company));
+
+      const done = el('td', g.done ? 'done yes' : 'done');
+      done.append(el('span', null, g.done ? '[x]' : '[ ]'), el('span', 'sr', g.done ? s.yes : s.no));
+      done.firstChild.setAttribute('aria-hidden', 'true');
+
+      const tr = el('tr');
+      tr.append(el('td', 'id', String(g.id)), title, company, el('td', 'platform', g.platform), done);
+      return tr;
+    }
+
+    function update() {
+      const shown = filteredGames(games);
+      heads.forEach(({ column, th, button }) => {
+        const on = played.sort === column.key;
+        const arrow = on ? (played.desc ? ' ▼' : ' ▲') : '';
+        button.textContent = s.col[column.key] + arrow;
+        if (on) th.setAttribute('aria-sort', played.desc ? 'descending' : 'ascending');
+        else th.removeAttribute('aria-sort');
+      });
+      if (shown.length) {
+        tbody.replaceChildren(...shown.map(row));
+      } else {
+        const td = el('td', 'empty', s.noGames);
+        td.colSpan = PLAYED_COLUMNS.length;
+        const tr = el('tr');
+        tr.append(td);
+        tbody.replaceChildren(tr);
+      }
+      clear.hidden = !(played.q || played.platform || played.genre || played.done);
+      command.textContent = playedCommand();
+      hint.textContent = s.gamesHint(shown.length, games.length, shown.filter((g) => g.done).length);
+    }
+
+    update();
+    playedView.replaceChildren(filters, wrap, hint);
+  }
+
+  // ---------- routing: #blog, #blog/<slug>, #works, #played, anything else is the resume ----------
 
   async function route(moveFocus) {
     const token = ++routeToken;
@@ -870,7 +1122,8 @@
     document.title = resumeTitle();
     if (picking) say('');
 
-    const view = hash === 'blog' || hash.startsWith('blog/') ? 'blog' : hash === 'works' ? 'works' : 'resume';
+    const view = hash === 'blog' || hash.startsWith('blog/') ? 'blog'
+      : hash === 'works' || hash === 'played' ? hash : 'resume';
     document.documentElement.dataset.view = view;
     document.querySelectorAll('[data-key="t"], [data-key="c"], [data-key="d"]').forEach((button) => {
       button.hidden = view !== 'resume';
@@ -878,6 +1131,7 @@
     resumeView.hidden = view !== 'resume';
     blogView.hidden = view !== 'blog';
     worksView.hidden = view !== 'works';
+    playedView.hidden = view !== 'played';
 
     if (view === 'resume') {
       mode.textContent = '【履歷】';
@@ -893,6 +1147,22 @@
       if (moveFocus) {
         settle(worksView);
         worksView.querySelector('.title').focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    if (view === 'played') {
+      mode.textContent = '【玩過】';
+      command.textContent = 'C:\\> TYPE RECORDS.CSV';
+      playedView.replaceChildren(el('p', null, t().gamesReading));
+      if (moveFocus) settle(playedView);
+      try {
+        const games = await fetchGames();
+        if (token !== routeToken) return;
+        renderPlayed(games);
+      } catch (err) {
+        if (token !== routeToken) return;
+        playedView.replaceChildren(el('p', null, t().gamesFailed(err.message)), el('p', 'dim', t().gamesRetry));
       }
       return;
     }
@@ -996,6 +1266,9 @@
       case 'w':
         go('works');
         break;
+      case 'e':
+        go('played');
+        break;
       case 'r':
         go('');
         break;
@@ -1009,8 +1282,21 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
-    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) {
+      // In the played filters Esc first empties the search, then leaves the field,
+      // so the next Esc goes back.
+      if (key === 'Escape') {
+        e.preventDefault();
+        if (e.target.type === 'search' && e.target.value) {
+          e.target.value = '';
+          e.target.dispatchEvent(new Event('input'));
+        } else {
+          e.target.blur();
+        }
+      }
+      return;
+    }
 
     if (picking && (key === '1' || key === '2' || key === 'Escape')) {
       e.preventDefault();
@@ -1019,7 +1305,7 @@
       return;
     }
 
-    if (['c', 'd', 'b', 'w', 'r', 't'].includes(key)) {
+    if (['c', 'd', 'b', 'w', 'e', 'r', 't'].includes(key)) {
       e.preventDefault();
       run(key);
       return;
