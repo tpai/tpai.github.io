@@ -31,15 +31,6 @@
   // Shown by W, in this order; screenshots live at images/works/<slug>.jpg (640x400).
   const WORKS = [
     {
-      slug: 'games',
-      url: 'https://tonypa.in/games/',
-      title: { 'zh-TW': '我玩過的遊戲', en: 'Games I played' },
-      desc: {
-        'zh-TW': '我玩過的遊戲紀錄，橫跨 Steam、Switch、PlayStation 與 Quest，可依完成狀態、平台、類型與工作室篩選。',
-        en: 'My record of the games I have played on Steam, Switch, PlayStation and Quest, filterable by completion, platform, genre and studio.',
-      },
-    },
-    {
       slug: 'itch',
       url: 'https://tonypai.itch.io/',
       title: { 'zh-TW': '我做的遊戲', en: 'Games I made' },
