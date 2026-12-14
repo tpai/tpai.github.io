@@ -63,6 +63,15 @@ a[href$='.pdf'] {
       <span class="brand" lang="zh-Hant">奇天</span>
     </nav>
 
-    <script src="keys.js" defer></script>
+    <script>
+      // GitHub Pages caches keys.js for 4 hours but the page for 10 minutes, so a
+      // fixed script URL can serve old code (e.g. no E 玩過 view) long after a
+      // deploy. Key it to the page's Last-Modified so new HTML fetches new code.
+      document.addEventListener('DOMContentLoaded', () => {
+        const script = document.createElement('script');
+        script.src = `keys.js?v=${encodeURIComponent(document.lastModified)}`;
+        document.head.appendChild(script);
+      });
+    </script>
   </body>
 </html>

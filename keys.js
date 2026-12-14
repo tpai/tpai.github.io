@@ -935,7 +935,9 @@
   }
 
   async function loadGames() {
-    const res = await fetch('records.csv');
+    // Keyed to this page's deploy time, like the keys.js loader in index.html,
+    // so a fresh deploy is never served rows from a cached records.csv.
+    const res = await fetch(`records.csv?v=${encodeURIComponent(document.lastModified)}`);
     if (!res.ok) throw new Error(`records.csv returned ${res.status}`);
     const [head, ...rows] = parseCsv(await res.text());
     const col = (row, name) => (row[head.indexOf(name)] || '').trim();
